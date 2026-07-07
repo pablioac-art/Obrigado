@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bem-vindo — Simulador de Cor | Atelier Pablio Caetano</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background: #16211f;
+    color: #efe9dc;
+    font-family:'IBM Plex Mono',monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card{
+    max-width:420px;
+    width:100%;
+    text-align:center;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#a5813e;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:32px;
+    margin:0 0 40px;
+    color:#efe9dc;
+  }
+  .btn-enter{
+    display:block;
+    width:100%;
+    background:#c9a45c;
+    color:#16211f;
+    text-align:center;
+    padding:18px;
+    border-radius:4px;
+    text-decoration:none;
+    font-size:14px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    margin-bottom:20px;
+  }
+  .pass-box{
+    background:#1e2c29;
+    border:1px solid #31443f;
+    border-radius:4px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .pass-box .pass{
+    font-size:16px;
+    font-weight:600;
+    color:#efe9dc;
+    letter-spacing:.03em;
+  }
+  .copy-btn{
+    background:#31443f;
+    border:1px solid #465f58;
+    color:#efe9dc;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:9px 16px;
+    border-radius:3px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .copy-btn:hover{ border-color:#c9a45c; }
+  .copy-btn.copied{ background:#c9a45c; color:#16211f; border-color:#c9a45c; }
+  .pass-label{
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#a5813e;
+    margin-bottom:10px;
+    text-align:left;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="eyebrow">Atelier Pablio Caetano — NL Light Refraction</div>
+  <h1>Bem-vindo ao Simulador.</h1>
+
+  <a class="btn-enter" href="https://pablioac-art.github.io/Simulador/" target="_blank" rel="noopener">Entrar</a>
+
+  <div class="pass-label">Senha de acesso</div>
+  <div class="pass-box">
+    <span class="pass" id="passText">nllight2026</span>
+    <button class="copy-btn" id="copyPass">Copiar</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('copyPass').addEventListener('click', () => {
+  const btn = document.getElementById('copyPass');
+  navigator.clipboard.writeText('nllight2026').then(() => {
+    const original = btn.textContent;
+    btn.textContent = 'Copiado ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+  });
+});
+</script>
+
+</body>
+</html>
